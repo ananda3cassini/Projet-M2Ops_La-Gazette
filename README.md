@@ -12,7 +12,7 @@ Prérequis : Git, Docker Engine ou Docker Desktop avec Docker Compose disponible
 et moteur démarré. Aucune installation locale de Python ou PostgreSQL nécessaire.
 
 ```sh
-git clone https://github.com/Tristan-Bourhis/Projet-M2Ops_La-Gazette.git && cd Projet-M2Ops_La-Gazette
+git clone https://github.com/ananda3cassini/Projet-M2Ops_La-Gazette.git && cd Projet-M2Ops_La-Gazette
 bin/dev
 ```
 
@@ -108,7 +108,7 @@ bin/                dev, test et contrôles communs à la CI
 ```
 
 Chaque push déclenche la CI et, si les contrôles passent, publie l'image
-`ghcr.io/tristan-bourhis/projet-m2ops_la-gazette:YYYYMMDDHHMMSS-sha`.
+`ghcr.io/ananda3cassini/projet-m2ops_la-gazette:YYYYMMDDHHMMSS-sha`.
 L'heure du tag est UTC et `sha` correspond aux sept premiers caractères du commit.
 Les pull requests construisent et testent également l'image, sans publication.
 Il n'y a pas de déploiement automatique ni de tag mutable `latest`.
