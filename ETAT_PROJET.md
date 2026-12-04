@@ -1,6 +1,14 @@
 # État du projet
 
-Dernière mise à jour : 23 octobre 2026 (début du TD 5).
+Dernière mise à jour : 4 décembre 2026 (séparation des équipes, avant le TD 6).
+
+## Équipe
+
+À la demande de l'enseignant, l'équipe de quatre s'est séparée en deux à partir du TD 6.
+**Ce dépôt est celui d'Ananda Cassini et Samy Halit.** Il repart de l'état de fin du TD 5
+du dépôt commun (`Tristan-Bourhis/Projet-M2Ops_La-Gazette`, commit `82235e6`), dont
+l'historique est conservé : les TD 1 à 5 sont le travail des quatre membres
+(voir « Responsabilités »). Tristan Bourhis et Riad poursuivent dans le dépôt commun.
 
 ## Avancement des TD
 
@@ -10,7 +18,7 @@ Dernière mise à jour : 23 octobre 2026 (début du TD 5).
 | 2 | Socle | Terminé, sauf revue croisée | PR #1 fusionnée, CI verte sur `main`, `docs/validation-td2.md` |
 | 3 | Collecte | Terminé | PR #3 et PR de finitions, collecte Prefect toutes les 30 min, `docs/donnees.md`, `docs/exploitation.md` |
 | 4 | Qualité | Terminé (PR #7 fusionnée) | `docs/qualite.md`, migrations 002-003, alerte Discord déclenchée le 22/10 |
-| 5 | MLOps 1 | Terminé, en revue | `docs/mlops.md`, migration 004, flow `themes-du-jour` (6 h 30), run de référence n° 5 du 23/10 |
+| 5 | MLOps 1 | Terminé (PR #8 fusionnée) | `docs/mlops.md`, migration 004, flow `themes-du-jour` (6 h 30), run de référence n° 5 du 23/10 |
 | 6 | MLOps 2 | À faire | — |
 | 7 | Livraison | À faire | — |
 | 8 | Monitoring | À faire | — |
@@ -67,8 +75,11 @@ Jinja2, Nginx, OpenTofu selon l'infrastructure fournie.
 | 2026-10-23 | BERTopic en `language="multilingual"` : en mode anglais par défaut, il retirait les accents des mots-clés | `src/gazette/themes.py` |
 | 2026-10-23 | Bruit gardé comme bruit (pas de réaffectation) ; probabilité d'appartenance stockée pour le TD 6 | `docs/mlops.md` |
 | 2026-10-23 | Compilateur dans l'étage de build Docker : `hdbscan` n'a pas de paquet précompilé pour Linux ARM | `Dockerfile` |
+| 2026-12-04 | Séparation des équipes : nouveau dépôt `ananda3cassini/Projet-M2Ops_La-Gazette`, copie de l'historique jusqu'à la fin du TD 5 ; même protection de `main` (PR, 1 approbation, CI verte) ; Samy collaborateur, chacun approuve les PR de l'autre | ce fichier |
 
 ## Responsabilités
+
+TD 1 à 5 : équipe commune de quatre. À partir du TD 6 : Ananda et Samy.
 
 | Membre | Composantes |
 |---|---|
@@ -77,15 +88,18 @@ Jinja2, Nginx, OpenTofu selon l'infrastructure fournie.
 | Riad | Collecte (TD 3) : collecteur, stockage brut, table `sources`, orchestration Prefect |
 | Samy | Nettoyage et qualité (TD 4) : normalisation, règles d'exclusion, `articles_propres`, rapport, contrôles et alertes |
 | Ananda | Thèmes du jour (TD 5) : comparaison des approches, embeddings avec cache, BERTopic, runs tracés, flow `themes-du-jour`, `docs/mlops.md` |
-| _à compléter_ | |
 
 ## Problèmes ouverts
 
-- **Alertes** : la machine qui fait tourner la collecte doit avoir un `.env` avec
-  `ALERT_WEBHOOK_URL`, sinon chaque passage rouge logue `alerte_non_envoyee` (et réessaie).
-
-- **Exécution de la collecte** : elle tourne sur le poste de Riad, qui doit rester
-  allumé ; décider qui la fait tourner jusqu'à l'infrastructure de production.
+- **Alertes** : le webhook Discord du dépôt commun appartient à l'ancienne équipe ;
+  créer notre propre salon et webhook, à mettre dans `.env` (`ALERT_WEBHOOK_URL`) sur la
+  machine qui collecte. Sans lui, chaque passage rouge logue `alerte_non_envoyee` (et réessaie).
+- **Exécution de la collecte** : la collecte de référence du dépôt commun tournait sur le
+  poste de Riad (autre équipe). Notre équipe doit faire tourner la sienne : son historique
+  (articles, runs) repart de zéro, sauf export de base accepté par l'autre équipe.
+  Jusqu'au déploiement Azure, décider qui de nous deux la fait tourner.
+- **Déploiement** : prévu sur Azure (crédits de l'école), avec l'infrastructure décrite en
+  code (IaC) ; vérifier les crédits disponibles d'Ananda et de Samy.
 - Seules La Croix et Libération envoient `ETag` / `Last-Modified` : les 6 autres
   flux sont retéléchargés en entier à chaque passage.
 - `rubrique` souvent vide (Le Monde n'envoie pas de `<category>`).
